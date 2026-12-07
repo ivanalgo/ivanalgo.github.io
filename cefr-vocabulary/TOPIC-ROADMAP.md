@@ -92,14 +92,12 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Emotions & Reactions: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions.
 - Family & Relationships: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 3.3 MiB.
 - Friendship & Social Life: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 WebP images total approximately 3.4 MiB.
-- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 2 existing packs to edit, for 28 remaining.
-- Next editorial upgrade: Home & Housing.
+- Home & Housing: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 4.4 MiB.
+- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 1 existing pack to edit, for 27 remaining.
+- Next editorial upgrade: Food & Cooking.
 
 ### Content-quality backlog found during continuation
 
-The two packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
-
-- Home & Housing
-- Food & Cooking
+Food & Cooking still uses 50 generic definitions in batch-1-b2.js and needs an editorial pass over definitions, collocations, examples and idioms.
 
 Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, Personality & Character, Emotions & Reactions, and Family & Relationships have dedicated original-copy overrides.

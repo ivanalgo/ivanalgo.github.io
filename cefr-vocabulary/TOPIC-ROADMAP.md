@@ -91,16 +91,16 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Money & Personal Finance: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 3.0 MiB total).
 - Personality & Character: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 2.8 MiB total).
 - Emotions & Reactions: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions.
-- Completion accounting: 22 of 48 planned topics exist. Of the 26 not yet built and the 4 existing packs still awaiting editorial upgrades, 30 topics remain incomplete.
-- Next editorial upgrade: Family & Relationships.
+- Family & Relationships: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 3.3 MiB.
+- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 3 existing packs to edit, for 29 remaining.
+- Next editorial upgrade: Friendship & Social Life.
 
 ### Content-quality backlog found during continuation
 
-The four packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
+The three packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
 
-- Family & Relationships
 - Friendship & Social Life
 - Home & Housing
 - Food & Cooking
 
-Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, Personality & Character, and Emotions & Reactions have dedicated original-copy overrides.
+Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, Personality & Character, Emotions & Reactions, and Family & Relationships have dedicated original-copy overrides.

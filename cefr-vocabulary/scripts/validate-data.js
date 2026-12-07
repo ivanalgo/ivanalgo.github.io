@@ -19,6 +19,7 @@ require("../data/batch-1-b2.js");
 require("../data/money-b2-copy.js");
 require("../data/personality-b2-copy.js");
 require("../data/emotions-b2-copy.js");
+require("../data/family-b2-copy.js");
 require("../data/life-stages-b2-copy.js");
 require("../data/appearance-b2.js");
 require("../data/household-b2.js");

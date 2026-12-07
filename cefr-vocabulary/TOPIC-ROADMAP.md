@@ -80,7 +80,7 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Batch 1: Personality & Character, Emotions & Reactions, Family & Relationships, Home & Housing, Food & Cooking, Money & Personal Finance.
 - Later batches should contain 6–8 topics and preserve the same 50-sense, five-scene, bilingual learning specification.
 
-## Latest continuation checkpoint — 2026-09-26
+## Latest continuation checkpoint — 2026-12-07
 
 - Friendship & Social Life: committed and pushed in 0dbbf55.
 - Life Stages & Change: completed and pushed in b0b1459 with 50 illustrated words, 5 overviews, 150 bilingual examples and 12 idiom examples. No icon placeholders in this topic.
@@ -90,17 +90,17 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Shopping & Consumer Choices: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 2.9 MiB total).
 - Money & Personal Finance: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 3.0 MiB total).
 - Personality & Character: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 2.8 MiB total).
-- Completion accounting: 22 of 48 planned topics exist. Of the 26 not yet built and the 5 existing packs still awaiting editorial upgrades, 31 topics remain incomplete.
-- Next editorial upgrade: Emotions & Reactions.
+- Emotions & Reactions: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions.
+- Completion accounting: 22 of 48 planned topics exist. Of the 26 not yet built and the 4 existing packs still awaiting editorial upgrades, 30 topics remain incomplete.
+- Next editorial upgrade: Family & Relationships.
 
 ### Content-quality backlog found during continuation
 
-The 22-topic structural check is the current target and the loaded topics have no generated icon placeholders. However, the five packs below still use 50 generic template definitions each in batch-1-b2.js and require an editorial pass over definitions, collocations, examples and idioms. Image completion must not be confused with editorial completion:
+The four packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
 
-- Emotions & Reactions
 - Family & Relationships
 - Friendship & Social Life
 - Home & Housing
 - Food & Cooking
 
-Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, and Personality & Character have dedicated original-copy overrides rather than those templates.
+Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, Personality & Character, and Emotions & Reactions have dedicated original-copy overrides.

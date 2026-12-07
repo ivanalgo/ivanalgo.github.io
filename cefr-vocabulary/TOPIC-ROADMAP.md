@@ -82,7 +82,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 
 ## Latest continuation checkpoint — 2026-12-07
 
-- Friendship & Social Life: committed and pushed in 0dbbf55.
 - Life Stages & Change: completed and pushed in b0b1459 with 50 illustrated words, 5 overviews, 150 bilingual examples and 12 idiom examples. No icon placeholders in this topic.
 - Appearance & Fashion: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage; all 55 WebP images validated and visually inspected.
 - Household & Everyday Tasks: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. Images use 768px word cards and 1200px overviews (approximately 3.4 MiB total).
@@ -92,14 +91,14 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Personality & Character: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 2.8 MiB total).
 - Emotions & Reactions: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions.
 - Family & Relationships: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 3.3 MiB.
-- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 3 existing packs to edit, for 29 remaining.
-- Next editorial upgrade: Friendship & Social Life.
+- Friendship & Social Life: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 WebP images total approximately 3.4 MiB.
+- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 2 existing packs to edit, for 28 remaining.
+- Next editorial upgrade: Home & Housing.
 
 ### Content-quality backlog found during continuation
 
-The three packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
+The two packs below still use 50 generic definitions each in batch-1-b2.js and need an editorial pass over definitions, collocations, examples and idioms.
 
-- Friendship & Social Life
 - Home & Housing
 - Food & Cooking
 

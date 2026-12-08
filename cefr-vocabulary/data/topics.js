@@ -93,6 +93,11 @@ window.CEFR_TOPICS = [
     ]
   },
   {
+    id:"entrepreneurship",title:"Business & Entrepreneurship",titleZh:"商业与创业",level:"B2",category:"Business",icon:"💼",accent:"#176957",accent2:"#b28237",
+    description:"Find a business idea, test and launch a product, explain finances and grow a small business.",
+    taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
+  },
+  {
     id:"study-skills",title:"Study Skills & Exams",titleZh:"学习技巧与考试",level:"B2",category:"Education",icon:"📚",accent:"#3659a5",accent2:"#267e84",
     description:"Plan your study, take helpful notes, revise, manage exam time and learn from feedback.",
     taxonomyReferences:[

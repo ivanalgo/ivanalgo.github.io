@@ -50,6 +50,28 @@
         font-size: 15px;
         line-height: 1.75;
       }
+      .intro a, .topic-index a { color: #086554; }
+      .topic-index { margin-top: 40px; }
+      .topic-index h2 { margin: 0 0 14px; font-size: 23px; }
+      .topic-links {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+        gap: 8px;
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .topic-links a {
+        display: block;
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        text-decoration: none;
+        font-size: 14px;
+      }
+      .topic-links a:hover, .topic-links a:focus-visible { text-decoration: underline; }
+      .topic-links small { display: block; color: var(--muted); margin-top: 2px; }
       .grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -112,7 +134,7 @@
     <main>
       <div class="eyebrow">IVAN'S WEB LABS</div>
       <h1>学习、实验，<br />把过程展开。</h1>
-      <p class="intro">这里汇集英语学习工具、可交互的计算机技术图解与网页小游戏。选择一个入口，进入对应的独立实验页面。</p>
+      <p class="intro">这里汇集英语学习工具、可交互的计算机技术图解与网页小游戏。<a href="#cefr-topics">查看 B2 词汇主题索引 ↓</a></p>
 
       <nav class="grid" aria-label="站点目录">
         <a class="card" style="--accent:#315d52" href="./middle-school-english/">
@@ -130,13 +152,7 @@
         <a class="card" style="--accent:#087d78" href="./cefr-vocabulary/">
           <small>CEFR VISUAL VOCABULARY</small>
           <h2>CEFR 场景词汇学习</h2>
-          <p>探索音乐、旅行、学习技巧与考试、商业与创业等 24 个主题，通过 120 个视觉场景学习 1200 个词义，配有双语搭配、例句和发音，适合 B2 阶段练习。</p>
-          <span class="arrow">→</span>
-        </a>
-        <a class="card" style="--accent:#176957" href="./cefr-vocabulary/#entrepreneurship">
-          <small>B2 · BUSINESS &amp; ENTREPRENEURSHIP</small>
-          <h2>商业与创业</h2>
-          <p>从客户调研、产品上市到融资、销售和扩产，学习 50 个带配图、双语例句和发音的词条。</p>
+          <p>通过视觉场景学习 B2 词汇，配有双语搭配、例句和发音。</p>
           <span class="arrow">→</span>
         </a>
         <a class="card" style="--accent:var(--purple)" href="./news-english-vocab/">
@@ -165,7 +181,16 @@
         </a>
       </nav>
 
+      <nav class="topic-index" id="cefr-topics" aria-labelledby="cefr-topics-title">
+        <h2 id="cefr-topics-title">B2 词汇主题索引</h2>
+        <ul class="topic-links" id="cefr-topic-links">
+          <li><a href="./cefr-vocabulary/">打开词汇主题目录</a></li>
+        </ul>
+      </nav>
+
       <footer>ivanalgo.github.io · Independent web labs</footer>
     </main>
+    <script src="./cefr-vocabulary/data/topics.js"></script>
+    <script src="./cefr-vocabulary/home-topic-links.js"></script>
   </body>
 </html>

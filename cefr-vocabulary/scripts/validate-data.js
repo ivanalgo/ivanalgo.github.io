@@ -23,6 +23,7 @@ require("../data/family-b2-copy.js");
 require("../data/friendship-b2-copy.js");
 require("../data/home-b2-copy.js");
 require("../data/food-b2-copy.js");
+require("../data/study-skills-b2.js");
 require("../data/life-stages-b2-copy.js");
 require("../data/appearance-b2.js");
 require("../data/household-b2.js");

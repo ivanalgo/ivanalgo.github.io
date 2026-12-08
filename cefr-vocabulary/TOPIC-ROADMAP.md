@@ -94,5 +94,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Friendship & Social Life: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 WebP images total approximately 3.4 MiB.
 - Home & Housing: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 4.4 MiB.
 - Food & Cooking: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 reviewed WebP images total approximately 4.3 MiB.
-- Completion accounting: 22 of 48 planned topics exist, and the identified editorial backlog for those topics is complete. There are 26 topics to build.
-- Next new topic: Study Skills & Exams.
+- Study Skills & Exams: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.4 MiB.
+- Completion accounting: 23 of 48 planned topics exist. There are 25 topics to build.
+- Next new topic: Business & Entrepreneurship.

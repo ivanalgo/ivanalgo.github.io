@@ -93,6 +93,13 @@ window.CEFR_TOPICS = [
     ]
   },
   {
+    id:"study-skills",title:"Study Skills & Exams",titleZh:"学习技巧与考试",level:"B2",category:"Education",icon:"📚",accent:"#3659a5",accent2:"#267e84",
+    description:"Plan your study, take helpful notes, revise, manage exam time and learn from feedback.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/education/classes-courses-and-coursework/"
+    ]
+  },
+  {
     id:"communication",title:"Communication",titleZh:"沟通",level:"B2",category:"Communication",icon:"◌",accent:"#236e8a",accent2:"#5cae91",
     description:"Express ideas clearly, understand others, discuss, summarise and persuade across different contexts.",
     taxonomyReferences:[

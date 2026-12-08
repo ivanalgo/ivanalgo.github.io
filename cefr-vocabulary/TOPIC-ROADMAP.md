@@ -80,7 +80,7 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Batch 1: Personality & Character, Emotions & Reactions, Family & Relationships, Home & Housing, Food & Cooking, Money & Personal Finance.
 - Later batches should contain 6–8 topics and preserve the same 50-sense, five-scene, bilingual learning specification.
 
-## Latest continuation checkpoint — 2026-12-07
+## Latest continuation checkpoint — 2026-12-08
 
 - Life Stages & Change: completed and pushed in b0b1459 with 50 illustrated words, 5 overviews, 150 bilingual examples and 12 idiom examples. No icon placeholders in this topic.
 - Appearance & Fashion: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage; all 55 WebP images validated and visually inspected.
@@ -93,11 +93,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Family & Relationships: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 3.3 MiB.
 - Friendship & Social Life: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 WebP images total approximately 3.4 MiB.
 - Home & Housing: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four everyday expressions. The 55 reviewed WebP images total approximately 4.4 MiB.
-- Completion accounting: 22 of 48 planned topics exist. There are 26 topics to build and 1 existing pack to edit, for 27 remaining.
-- Next editorial upgrade: Food & Cooking.
-
-### Content-quality backlog found during continuation
-
-Food & Cooking still uses 50 generic definitions in batch-1-b2.js and needs an editorial pass over definitions, collocations, examples and idioms.
-
-Life Stages & Change, Appearance & Fashion, Shopping & Consumer Choices, Money & Personal Finance, Personality & Character, Emotions & Reactions, and Family & Relationships have dedicated original-copy overrides.
+- Food & Cooking: completed the editorial upgrade for 50 illustrated words, 150 bilingual collocations, 150 bilingual examples and 12 examples across four idioms. The 55 reviewed WebP images total approximately 4.3 MiB.
+- Completion accounting: 22 of 48 planned topics exist, and the identified editorial backlog for those topics is complete. There are 26 topics to build.
+- Next new topic: Study Skills & Exams.

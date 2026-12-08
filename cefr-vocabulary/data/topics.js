@@ -98,6 +98,11 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"economy-employment",title:"Economy & Employment",titleZh:"经济与就业",level:"B2",category:"Business and working life",icon:"📈",accent:"#24685f",accent2:"#4774aa",
+    description:"Talk about economic change, trade, finding a job, pay and changing careers.",
+    taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/","https://dictionary.cambridge.org/topics/business/working-hours/"]
+  },
+  {
     id:"study-skills",title:"Study Skills & Exams",titleZh:"学习技巧与考试",level:"B2",category:"Education",icon:"📚",accent:"#3659a5",accent2:"#267e84",
     description:"Plan your study, take helpful notes, revise, manage exam time and learn from feedback.",
     taxonomyReferences:[

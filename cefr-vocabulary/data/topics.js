@@ -98,6 +98,15 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"news-journalism",title:"News & Journalism",titleZh:"新闻与新闻工作",level:"B2",category:"Arts and media",icon:"📰",accent:"#345779",accent2:"#a9543d",
+    description:"Follow a news story from the first assignment to publication, and discuss fact-checking and editorial responsibility.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/media-and-publishing/the-press-and-news-reporting/",
+      "https://dictionary.cambridge.org/dictionary/english/fact-check",
+      "https://dictionary.cambridge.org/topics/media-and-publishing/newspapers-and-magazines/"
+    ]
+  },
+  {
     id:"art-design-creativity",title:"Art, Design & Creativity",titleZh:"艺术、设计与创意",level:"B2",category:"Arts and media",icon:"🎨",accent:"#974d3a",accent2:"#276c66",
     description:"Talk about how art is made, explain visual and design choices, and discuss exhibitions.",
     taxonomyReferences:[

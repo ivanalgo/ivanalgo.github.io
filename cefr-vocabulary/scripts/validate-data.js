@@ -46,6 +46,15 @@ require("../data/household-b2.js");
 require("../data/eating-out-b2.js");
 require("../data/shopping-b2.js");
 require("../data/leisure-hobbies-recreation-b2.js");
+require("../data/illustrated-topic.js");
+require("../data/community-social-issues-b2.js");
+require("../data/crime-public-safety-b2.js");
+require("../data/law-justice-b2.js");
+require("../data/government-politics-b2.js");
+require("../data/rights-equality-citizenship-b2.js");
+require("../data/research-discovery-b2.js");
+require("../data/digital-life-cybersecurity-b2.js");
+require("../data/nature-climate-energy-b2.js");
 
 const packs={music:{topic:CEFR_TOPICS.find(item=>item.id==="music"),vocabulary:CEFR_VOCABULARY,scenes:CEFR_SCENES,idioms:CEFR_LEARNING_NOTES.idioms},...CEFR_ADDITIONAL_TOPIC_PACKS};
 const errors=[];

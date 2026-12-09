@@ -112,5 +112,12 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Sport & Competition: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - Exercise & Fitness: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - Leisure, Hobbies & Recreation: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage. All 55 images were visually checked and use 768px word cards and 1200px overviews (approximately 2.9 MiB total).
-- Completion accounting: 40 of 48 planned topics exist. There are 8 topics to build.
-- Next new topic: Community & Social Issues.
+- Community & Social Issues: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Crime & Public Safety: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Law & Justice: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Government & Politics: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Rights, Equality & Citizenship: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Research & Discovery: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Digital Life & Cybersecurity: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Nature, Climate & Energy: 50 illustrated entries across five scenes, 150 bilingual collocations, 150 bilingual vocabulary examples and 12 idiom examples.
+- Completion accounting: all 48 planned B2 topics are published in the site index.

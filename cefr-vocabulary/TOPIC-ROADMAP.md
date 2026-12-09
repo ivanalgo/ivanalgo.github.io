@@ -108,5 +108,8 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Countries, Cultures & Traditions: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - Migration & Global Mobility: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - Illness, Treatment & Healthcare: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
-- Completion accounting: 36 of 48 planned topics exist. There are 12 topics to build.
-- Next new topic: Mental Health & Stress.
+- Mental Health & Stress: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
+- Sport & Competition: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
+- Exercise & Fitness: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
+- Completion accounting: 39 of 48 planned topics exist. There are 9 topics to build.
+- Next new topic: Leisure, Hobbies & Recreation.

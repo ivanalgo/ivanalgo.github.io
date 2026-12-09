@@ -98,6 +98,31 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"mental-health-stress",title:"Mental Health & Stress",titleZh:"心理健康与压力",level:"B2",category:"Health and medicine",icon:"🌿",accent:"#3b6c62",accent2:"#a3764d",
+    description:"Describe stress and emotions, discuss ways of coping and talk about support and progress.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/anxiety-and-worry/anxiety-and-worry-general-words/",
+      "https://dictionary.cambridge.org/dictionary/english/stress?topic=anxious-and-worried",
+      "https://dictionary.cambridge.org/dictionary/english/counselling"
+    ]
+  },
+  {
+    id:"sport-competition",title:"Sport & Competition",titleZh:"运动与竞技",level:"B2",category:"Sports",icon:"🏆",accent:"#365d74",accent2:"#ad6931",
+    description:"Follow a competition, describe tactics and match events, and talk about results and sportsmanship.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/sports/competing-in-sport/",
+      "https://dictionary.cambridge.org/topics/sports/football-soccer/",
+      "https://dictionary.cambridge.org/topics/sports/athletics/"
+    ]
+  },
+  {
+    id:"exercise-fitness",title:"Exercise & Fitness",titleZh:"锻炼与体能",level:"B2",category:"Sports",icon:"👟",accent:"#436953",accent2:"#9a613a",
+    description:"Describe fitness goals, aerobic and strength training, controlled movement and everyday activity habits.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/sports/exercising-and-training/"
+    ]
+  },
+  {
     id:"countries-cultures-traditions",title:"Countries, Cultures & Traditions",titleZh:"国家、文化与传统",level:"B2",category:"Travel",icon:"🌍",accent:"#3c6470",accent2:"#a86637",
     description:"Discuss identities, everyday customs, public celebrations, cultural heritage and cross-cultural encounters.",
     taxonomyReferences:[

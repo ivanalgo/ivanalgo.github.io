@@ -19,8 +19,64 @@ function topicMatches(topic,query){if(!query)return true;const pack=packs[topic.
 let naturalVoice=null;
 function chooseVoice(){if(!("speechSynthesis" in window))return null;const voices=speechSynthesis.getVoices();const english=voices.filter(voice=>/^en[-_]/i.test(voice.lang));const score=voice=>{const name=voice.name.toLowerCase();let points=/en[-_]gb/i.test(voice.lang)?30:0;if(/premium|enhanced|natural|neural|siri/.test(name))points+=50;if(/serena|daniel|kate|oliver|jamie|stephanie/.test(name))points+=20;if(/google|microsoft|apple/.test(name))points+=8;return points;};naturalVoice=[...english].sort((a,b)=>score(b)-score(a))[0]||null;return naturalVoice;}
 if("speechSynthesis" in window){chooseVoice();speechSynthesis.addEventListener?.("voiceschanged",chooseVoice);}
-function speak(text,kind="sentence"){if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);utterance.lang="en-GB";utterance.voice=naturalVoice||chooseVoice();utterance.rate=kind==="word"?.72:.84;utterance.pitch=kind==="word"?1:1.04;utterance.volume=1;speechSynthesis.speak(utterance);}
-function audioButton(text,label,kind="sentence"){return `<button class="audio-button" type="button" data-speak="${escapeHtml(text)}" data-speech-kind="${kind}" aria-label="${escapeHtml(label)}"><span aria-hidden="true">🔊</span></button>`;}
+let currentSpeech = null;
+
+function updateSpeechControl(button, status) {
+  if (!button) return;
+  const chapter = button.closest(".chapter-audio");
+  const action = status === "playing" ? "Pause" : status === "paused" ? "Resume" : button.dataset.speechLabel;
+  button.setAttribute("aria-label", action);
+  button.dataset.speechState = status;
+  button.querySelector("[aria-hidden]").textContent = status === "playing" ? "Ⅱ" : status === "paused" || chapter ? "▶" : "🔊";
+  if (chapter) button.querySelector(".chapter-play-label").textContent = {playing:"暂停",paused:"继续",idle:"播放"}[status];
+}
+
+function stopSpeech() {
+  if (!currentSpeech) return;
+  const {button} = currentSpeech;
+  currentSpeech = null;
+  speechSynthesis.cancel();
+  updateSpeechControl(button, "idle");
+}
+
+function speak(button, restart = false) {
+  if (!("speechSynthesis" in window) || !button) return;
+  const engine = window.speechSynthesis;
+  if (currentSpeech?.button === button && !restart) {
+    const status = currentSpeech.status === "playing" ? "paused" : "playing";
+    currentSpeech.status = status;
+    if (status === "paused") engine.pause();
+    else engine.resume();
+    updateSpeechControl(button, status);
+    return;
+  }
+  stopSpeech();
+  if (engine.paused) engine.resume();
+  const utterance = new SpeechSynthesisUtterance(button.dataset.speak);
+  const isWord = button.dataset.speechKind === "word";
+  utterance.lang = "en-GB";
+  utterance.voice = naturalVoice || chooseVoice();
+  utterance.rate = isWord ? .72 : .84;
+  utterance.pitch = isWord ? 1 : 1.04;
+  currentSpeech = {button, utterance, status: "playing"};
+  updateSpeechControl(button, "playing");
+  utterance.onend = utterance.onerror = () => {
+    if (currentSpeech?.utterance !== utterance) return;
+    currentSpeech = null;
+    updateSpeechControl(button, "idle");
+  };
+  engine.speak(utterance);
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) stopSpeech();
+});
+window.addEventListener("pagehide", stopSpeech);
+
+function audioButton(text,label,kind="sentence"){
+  const chapter = kind === "chapter";
+  return `<button class="audio-button" type="button" data-speak="${escapeHtml(text)}" data-speech-kind="${kind}" data-speech-label="${escapeHtml(label)}" aria-label="${escapeHtml(label)}"><span aria-hidden="true">${chapter ? "▶" : "🔊"}</span>${chapter ? '<span class="chapter-play-label">播放</span>' : ""}</button>`;
+}
 function speakerButton(item){return audioButton(item.display,`Pronounce ${item.display}`,"word");}
 
 function buildDecks(){
@@ -33,7 +89,7 @@ function buildDecks(){
     {id:"idioms-2",kind:"idioms",title:"Idioms 2",subtitle:"Everyday expressions"},
     ...(reading ? [
       ...reading.chapters.map((chapter, index) => ({
-        id: `read-${index + 1}`, kind: "reading", title: `Read ${index + 1}`, subtitle: chapter.title, index
+        id: `read-${index + 1}`, kind: "reading", title: `Reading ${index + 1}`, subtitle: chapter.title, index
       })),
       {id:"unit-test",kind:"quiz",title:"Unit Test",subtitle:"单元测试"}
     ] : [])
@@ -96,6 +152,7 @@ function renderTopicHeader(){
 }
 
 function setRoute(route){
+  stopSpeech();
   const [topicId, requestedDeck] = route.split("/");
   const deckId = {reading:"read-1",quiz:"unit-test"}[requestedDeck] || requestedDeck;
   const hasTopic=Boolean(topicId&&packs[topicId]);
@@ -108,7 +165,14 @@ function setRoute(route){
     renderTopic();
   }else{state.topicId="";state.query="";$("#topicSearch").value="";renderHome();}
 }
-function updateTopicSearch(value){state.query=value.trim();$("#topicSearch").value=value;renderTopic();}
+function updateTopicSearch(value){
+  const query = value.trim();
+  if (state.query === query) return;
+  stopSpeech();
+  state.query = query;
+  $("#topicSearch").value = value;
+  renderTopic();
+}
 
 function grammarLine(item){return `${escapeHtml(item.partOfSpeech)}${item.ipa?` · ${escapeHtml(item.ipa)}`:""}`;}
 function wordCard(item){return `<article class="word-card">${speakerButton(item)}<button class="word-open" type="button" data-word="${item.id}"><span><b>${escapeHtml(item.display)}</b><small>${grammarLine(item)}</small><small class="word-zh">${escapeHtml(item.sense.definitionZh)}</small></span></button></article>`;}
@@ -116,8 +180,19 @@ function sentenceLine(english,chinese,label="Play sentence"){return `<div class=
 function sampleWords(){const count=Math.min(10,vocabulary.length);return Array.from({length:count},(_,index)=>vocabulary[Math.floor(index*vocabulary.length/count)]);}
 
 function renderDeckNav(){
-  $("#deckNav").classList.toggle("has-reading", decks.some(deck => deck.id === "reading"));
-  $("#deckNav").innerHTML=decks.map(deck=>`<button type="button" class="deck-card ${state.deck===deck.id?"active":""}" data-deck="${deck.id}" aria-pressed="${state.deck===deck.id}"><b>${escapeHtml(deck.title)}</b><span>${escapeHtml(deck.subtitle)}</span></button>`).join("");
+  const nav = $("#deckNav");
+  const hasReading = decks.some(deck => deck.kind === "reading");
+  nav.classList.toggle("has-reading", hasReading);
+  const card = deck => `<button type="button" class="deck-card ${state.deck===deck.id?"active":""}" data-deck="${deck.id}" aria-pressed="${state.deck===deck.id}" title="${escapeHtml(deck.subtitle)}"><b>${escapeHtml(deck.title)}</b>${hasReading ? "" : `<span>${escapeHtml(deck.subtitle)}</span>`}</button>`;
+  if (!hasReading) {
+    nav.innerHTML = decks.map(card).join("");
+    return;
+  }
+  nav.innerHTML = [
+    {label:"Scenes", kinds:["scene"]},
+    {label:"Examples and idioms", kinds:["examples", "idioms"]},
+    {label:"Reading and unit test", kinds:["reading", "quiz"]}
+  ].map(group => `<div class="deck-row" role="group" aria-label="${group.label}">${decks.filter(deck => group.kinds.includes(deck.kind)).map(card).join("")}</div>`).join("");
 }
 function renderVisualWordCard(card){
   const item=byId(card.id);
@@ -152,7 +227,13 @@ function resolveRelated(value){return byId(value)||byId(value.replace(/\s+/g,"-"
 function openDetail(id){const item=byId(id);if(!item)return;const evidence=item.sense.cefrEvidence;const collocations=item.collocations.map((phrase,index)=>`<div>${audioButton(phrase,"Play collocation")}<b>${escapeHtml(phrase)}</b><span>${escapeHtml(item.collocationsZh[index])}</span></div>`).join("");const examples=item.examples.map((sentence,index)=>`<blockquote class="bilingual-example">${sentenceLine(sentence,item.examplesZh[index],"Play example sentence")}</blockquote>`).join("");$("#detailContent").innerHTML=`<p class="eyebrow">${escapeHtml(item.topic.subtopic)}</p><div class="word-title">${speakerButton(item)}<div><h2>${escapeHtml(item.display)}</h2><p>${grammarLine(item)} <span class="badge">B2</span></p></div></div><p class="zh">${escapeHtml(item.sense.definitionZh)}</p><p class="definition">${escapeHtml(item.sense.definition)}</p><section><h3>Collocations · 常见搭配</h3><div class="collocation-list">${collocations}</div></section><section><h3>Examples · 双语例句</h3><div class="example-list">${examples}</div></section><section><h3>Related words · 相关词</h3><div class="related">${item.relatedWords.map(word=>{const related=resolveRelated(word);return related?`<button type="button" data-related="${related.id}">${escapeHtml(related.display)}</button>`:`<span>${escapeHtml(word)}</span>`;}).join("")}</div></section><p class="evidence ${evidence.status}"><b>${evidence.status}</b> sense-level CEFR evidence · <a href="${evidence.reference}" target="_blank" rel="noreferrer">reference</a></p>`;if(!$("#detail").open)$("#detail").showModal();}
 
 document.addEventListener("click",event=>{
-  const audio=event.target.closest("[data-speak]");if(audio){event.stopPropagation();speak(audio.dataset.speak,audio.dataset.speechKind);return;}
+  const restart = event.target.closest("[data-speech-restart]");
+  if (restart) {
+    event.stopPropagation();
+    speak(restart.closest(".chapter-audio").querySelector("[data-speak]"), true);
+    return;
+  }
+  const audio=event.target.closest("[data-speak]");if(audio){event.stopPropagation();speak(audio);return;}
   const word=event.target.closest("[data-word]");if(word)openDetail(word.dataset.word);
   const related=event.target.closest("[data-related]");if(related)openDetail(related.dataset.related);
   const topic=event.target.closest("[data-topic]");if(topic)location.hash=topic.dataset.topic;
@@ -165,6 +246,7 @@ document.addEventListener("click",event=>{
 
 function selectDeck(id) {
   if (!decks.some(deck => deck.id === id)) return;
+  stopSpeech();
   state.deck = id;
   if (window.CEFR_READING_LESSONS?.[state.topicId]) {
     history.replaceState(null, "", "#" + encodeURIComponent(state.topicId) + "/" + id);
@@ -177,6 +259,9 @@ $("#topicSearch").addEventListener("input",event=>updateTopicSearch(event.target
 $("#topicSearch").addEventListener("blur",event=>{if(!event.target.value.trim())updateTopicSearch("");});
 $("#backButton").onclick=()=>{location.hash="";};
 $("#closeDetail").onclick=()=>$("#detail").close();
+$("#detail").addEventListener("close", () => {
+  if (currentSpeech?.button.closest("#detail")) stopSpeech();
+});
 $("#methodButton").onclick=()=>$("#method").showModal();
 $("#closeMethod").onclick=()=>$("#method").close();
 document.addEventListener("keydown",event=>{if(event.key==="/"&&!/input/i.test(event.target.tagName)){event.preventDefault();$(location.hash?"#topicSearch":"#search").focus();}});

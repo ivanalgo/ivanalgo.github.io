@@ -25,12 +25,18 @@ function renderReadingLesson(lesson, index) {
   const next = index + 1;
   return `<article class="reading-panel">
     <header>
-      <p class="eyebrow">Read ${next} / ${lesson.chapters.length} · 情境阅读</p>
+      <p class="eyebrow">Reading ${next} / ${lesson.chapters.length} · 情境阅读</p>
       <h2 tabindex="-1">${escapeHtml(lesson.title)}</h2>
       <p lang="zh-CN">${escapeHtml(lesson.titleZh)} · 点击带下划线的词查看释义</p>
     </header>
     <section class="reading-chapter">
-      <h3>${audioButton(spoken, "Play " + chapter.title)} <span>${escapeHtml(chapter.title)}</span></h3>
+      <div class="reading-chapter-head">
+        <h3>${escapeHtml(chapter.title)}</h3>
+        <div class="chapter-audio" role="group" aria-label="章节朗读">
+          ${audioButton(spoken, "Play " + chapter.title, "chapter")}
+          <button class="audio-button chapter-restart" type="button" data-speech-restart aria-label="从头播放 ${escapeHtml(chapter.title)}"><span aria-hidden="true">↻</span> 从头播放</button>
+        </div>
+      </div>
       ${paragraphs.map(text => `<p>${readingParagraph(text)}</p>`).join("")}
       <details class="reading-translation" lang="zh-CN">
         <summary>${escapeHtml(chapter.titleZh)} · 中文译文</summary>
@@ -38,9 +44,9 @@ function renderReadingLesson(lesson, index) {
       </details>
     </section>
     <div class="quiz-actions">
-      ${index > 0 ? `<button class="reading-action reading-secondary" type="button" data-deck="read-${index}">Read ${index} · 上一段</button>` : ""}
+      ${index > 0 ? `<button class="reading-action reading-secondary" type="button" data-deck="read-${index}">Reading ${index} · 上一段</button>` : ""}
       ${next < lesson.chapters.length
-        ? `<button class="reading-action" type="button" data-deck="read-${next + 1}">Read ${next + 1} · 下一段</button>`
+        ? `<button class="reading-action" type="button" data-deck="read-${next + 1}">Reading ${next + 1} · 下一段</button>`
         : '<button class="reading-action" type="button" data-deck="unit-test">Unit Test · 单元测试</button>'}
     </div>
   </article>`;

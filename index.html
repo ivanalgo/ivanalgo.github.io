@@ -50,28 +50,6 @@
         font-size: 15px;
         line-height: 1.75;
       }
-      .intro a, .topic-index a { color: #086554; }
-      .topic-index { margin-top: 40px; }
-      .topic-index h2 { margin: 0 0 14px; font-size: 23px; }
-      .topic-links {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-        gap: 8px;
-        padding: 0;
-        margin: 0;
-        list-style: none;
-      }
-      .topic-links a {
-        display: block;
-        padding: 9px 12px;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        text-decoration: none;
-        font-size: 14px;
-      }
-      .topic-links a:hover, .topic-links a:focus-visible { text-decoration: underline; }
-      .topic-links small { display: block; color: var(--muted); margin-top: 2px; }
       .grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -134,7 +112,7 @@
     <main>
       <div class="eyebrow">IVAN'S WEB LABS</div>
       <h1>学习、实验，<br />把过程展开。</h1>
-      <p class="intro">这里汇集英语学习工具、可交互的计算机技术图解与网页小游戏。<a href="#cefr-topics">查看 B2 词汇主题索引 ↓</a></p>
+      <p class="intro">这里汇集英语学习工具、可交互的计算机技术图解与网页小游戏。</p>
 
       <nav class="grid" aria-label="站点目录">
         <a class="card" style="--accent:#315d52" href="./middle-school-english/">
@@ -181,16 +159,7 @@
         </a>
       </nav>
 
-      <nav class="topic-index" id="cefr-topics" aria-labelledby="cefr-topics-title">
-        <h2 id="cefr-topics-title">B2 词汇主题索引</h2>
-        <ul class="topic-links" id="cefr-topic-links">
-          <li><a href="./cefr-vocabulary/">打开词汇主题目录</a></li>
-        </ul>
-      </nav>
-
       <footer>ivanalgo.github.io · Independent web labs</footer>
     </main>
-    <script src="./cefr-vocabulary/data/topics.js"></script>
-    <script src="./cefr-vocabulary/home-topic-links.js"></script>
   </body>
 </html>

@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Learn Cambridge-aligned B2 vocabulary through visual scenes, collocations and bilingual examples.">
-  <title>CEFR Visual Vocabulary · B2 Topics</title>
+  <meta name="description" content="Browse Cambridge-aligned vocabulary by CEFR level, with visual scenes, collocations and bilingual examples.">
+  <title>CEFR Visual Vocabulary · Topic Directory</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="enhancements.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="./">CEFR <i>Visual Vocabulary</i></a>
-    <nav><span class="level">B2</span><button id="methodButton" class="text-button" type="button">Methodology</button></nav>
+    <nav><button id="methodButton" class="text-button" type="button">Methodology</button></nav>
   </header>
   <main>
     <section id="home" class="hero">
@@ -19,7 +19,9 @@
       <h1>Learn vocabulary through <em>topics, scenes and connections.</em></h1>
       <p>Build productive English around meaning—not an alphabetical list.</p>
       <div class="search-wrap"><label for="search">Search the lab</label><input id="search" type="search" placeholder="Try evoke, 情感, emotion, stage…" autocomplete="off"><kbd>/</kbd></div>
-      <div id="topicGrid" class="topic-grid"></div>
+      <nav id="cefr-topics" class="topic-directory" aria-label="CEFR topic directory">
+        <div id="topicGrid"></div>
+      </nav>
     </section>
     <section id="topic" class="topic-view" hidden>
       <div class="topic-head"><button id="backButton" class="back" type="button">← Topics</button><div class="topic-title"><p id="topicEyebrow" class="eyebrow"></p><h1 id="topicName"></h1></div><p id="topicSummary" class="topic-summary"></p><strong id="topicStats"></strong></div>

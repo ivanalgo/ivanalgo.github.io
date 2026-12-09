@@ -68,3 +68,69 @@ main{width:min(1520px,100%)}
 @media(max-width:1180px){.visual-word-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:860px){.visual-word-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.pilot-overview{height:145px}.visual-word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.visual-word-copy{min-height:88px;padding:9px}.visual-word-open b{font-size:.92rem}}
+
+/* Compact home directory. A summary is the keyboard-accessible toggle for its level. */
+.topic-directory { scroll-margin-top: 64px; }
+.topic-level {
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+}
+.topic-level > summary {
+  padding: 10px 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.topic-level > summary::marker { color: var(--teal); }
+.topic-level > summary strong { margin-inline: 5px 9px; }
+.topic-level > summary span { color: var(--muted); font-size: .78rem; }
+.topic-level[open] > summary { border-bottom: 1px solid var(--line); }
+.topic-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+}
+.topic-links > li { min-width: 0; }
+.topic-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+  min-height: 42px;
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: .82rem;
+  font-weight: 650;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+.topic-link:hover { background: var(--soft); border-color: var(--teal); }
+.topic-link:focus-visible, .topic-level > summary:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+.directory-icon {
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 5px;
+  color: var(--topic-accent);
+  background: color-mix(in srgb, var(--topic-accent) 11%, white);
+  font-size: 1rem;
+}
+.level-empty, .directory-empty { margin: 0; padding: 11px 14px; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 560px) {
+  .topic-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .topic-link { gap: 6px; padding-inline: 5px; font-size: .78rem; }
+  .directory-icon { flex-basis: 22px; width: 22px; height: 22px; font-size: .9rem; }
+}

@@ -41,9 +41,40 @@ function activateTopic(id){
   activePack=next;vocabulary=next.vocabulary;scenes=next.scenes;idioms=next.idioms;buildDecks();
 }
 
+const directoryLevels = ["A1", "A2", "B1", "B2", "C1", "C2"];
+const openDirectoryLevels = new Set(["B2"]);
+let directoryWasSearching = false;
+
 function renderHome(){
-  const shown=topics.filter(topic=>topicMatches(topic,state.homeQuery));
-  $("#topicGrid").innerHTML=shown.length?shown.map(topic=>{const pack=packs[topic.id];return `<button class="topic-card" type="button" data-topic="${topic.id}" style="--topic-accent:${topic.accent};--topic-accent-2:${topic.accent2}"><div class="card-art"><span class="topic-icon" aria-hidden="true">${escapeHtml(topic.icon)}</span><span>${escapeHtml(topic.titleZh)} · ${pack.scenes.length} scenes</span></div><div><p class="eyebrow">${escapeHtml(topic.category)}</p><h2>${escapeHtml(topic.title)} <b>${topic.level}</b></h2><p>${escapeHtml(topic.description)}</p><small>${pack.vocabulary.length} vocabulary senses · ${pack.scenes.length} visual scenes</small></div></button>`;}).join(""):`<div class="empty">No B2 topic matched “${escapeHtml(state.homeQuery)}”.</div>`;
+  const searching = Boolean(state.homeQuery);
+  const directory = $("#topicGrid");
+  if (!directoryWasSearching) {
+    for (const section of directory.querySelectorAll("details[data-level]")) {
+      if (section.open) openDirectoryLevels.add(section.dataset.level);
+      else openDirectoryLevels.delete(section.dataset.level);
+    }
+  }
+  directoryWasSearching = searching;
+
+  const available = topics.filter(topic => packs[topic.id]);
+  const levels = directoryLevels.filter(level =>
+    ["B2", "C1", "C2"].includes(level) || available.some(topic => topic.level === level)
+  );
+  const sections = levels.map(level => {
+    const matches = available.filter(topic => topic.level === level && topicMatches(topic, state.homeQuery));
+    if (searching && !matches.length) return "";
+    const items = matches.map(topic => `
+      <li><a class="topic-link" href="#${encodeURIComponent(topic.id)}"
+        title="${escapeHtml(topic.titleZh)}" aria-label="${escapeHtml(topic.title)} · ${escapeHtml(topic.titleZh)}">
+        <span class="directory-icon" aria-hidden="true" style="--topic-accent:${topic.accent}">${escapeHtml(topic.icon)}</span>
+        <span>${escapeHtml(topic.title)}</span>
+      </a></li>`).join("");
+    return `<details class="topic-level" data-level="${level}"${searching || openDirectoryLevels.has(level) ? " open" : ""}>
+      <summary><strong>${level}</strong><span>${matches.length} topics</span></summary>
+      ${items ? `<ul class="topic-links">${items}</ul>` : '<p class="level-empty">No topics published yet.</p>'}
+    </details>`;
+  }).join("");
+  directory.innerHTML = sections || `<p class="directory-empty">No topics matched “${escapeHtml(state.homeQuery)}”.</p>`;
   const generalReferences=[...new Set(topics.map(topic=>topic.taxonomyReferences[0])),"https://www.englishprofile.org/wordlists"];
   $("#methodReferences").innerHTML=generalReferences.map((url,index)=>`<li><a href="${url}" target="_blank" rel="noreferrer">${index<topics.length?`${topics[index].title} SMART Vocabulary reference`:"English Vocabulary Profile"}</a></li>`).join("");
 }

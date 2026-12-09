@@ -98,6 +98,16 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"transport-commuting",title:"Transport & Commuting",titleZh:"交通与通勤",level:"B2",category:"Travel",icon:"🚆",accent:"#2c5972",accent2:"#a46a23",
+    description:"Use public transport, manage travel disruption, describe road and cycling journeys, and plan a daily commute.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/travel/tickets/",
+      "https://dictionary.cambridge.org/topics/travel/travelling/",
+      "https://dictionary.cambridge.org/topics/travel/driving-and-operating-road-vehicles/",
+      "https://dictionary.cambridge.org/topics/building-and-engineering/routes-and-roads-in-general/"
+    ]
+  },
+  {
     id:"advertising-social-media",title:"Advertising & Social Media",titleZh:"广告与社交媒体",level:"B2",category:"Arts and media",icon:"📣",accent:"#136864",accent2:"#a25d28",
     description:"Plan campaigns, discuss social media posts and metrics, and recognise sponsored or misleading content.",
     taxonomyReferences:[

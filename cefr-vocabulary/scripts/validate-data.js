@@ -31,6 +31,7 @@ require("../data/books-literature-b2.js");
 require("../data/art-design-creativity-b2.js");
 require("../data/news-journalism-b2.js");
 require("../data/advertising-social-media-b2.js");
+require("../data/transport-commuting-b2.js");
 require("../data/life-stages-b2-copy.js");
 require("../data/appearance-b2.js");
 require("../data/household-b2.js");

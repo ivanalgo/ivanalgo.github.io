@@ -102,5 +102,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Art, Design & Creativity: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - News & Journalism: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
 - Advertising & Social Media: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
-- Completion accounting: 30 of 48 planned topics exist. There are 18 topics to build.
-- Next new topic: Transport & Commuting.
+- Transport & Commuting: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
+- Completion accounting: 31 of 48 planned topics exist. There are 17 topics to build.
+- Next new topic: Tourism & Accommodation.

@@ -281,5 +281,10 @@ window.CEFR_TOPICS = [
     id:"money",title:"Money & Personal Finance",titleZh:"金钱与个人理财",level:"B2",category:"Finance",icon:"◇",accent:"#39755a",accent2:"#87a746",
     description:"Manage budgets, payments, saving, borrowing, financial risk and everyday money decisions.",
     taxonomyReferences:["https://dictionary.cambridge.org/topics/finance/paying-money/","https://dictionary.cambridge.org/topics/finance/saving-and-savings-accounts/"]
+  },
+  {
+    id:"leisure-hobbies-recreation",title:"Leisure, Hobbies & Recreation",titleZh:"休闲、爱好与娱乐",level:"B2",category:"Games and activities",icon:"♟",accent:"#3f6a5c",accent2:"#a6743a",
+    description:"Talk about pastimes and creative hobbies, outdoor recreation, tabletop games and the clubs and events that bring people together.",
+    taxonomyReferences:["https://dictionary.cambridge.org/topics/games-and-activities/pastimes-general-words/","https://dictionary.cambridge.org/topics/art/crafts/","https://dictionary.cambridge.org/topics/games-and-activities/hiking-and-orienteering/","https://dictionary.cambridge.org/topics/games-and-activities/miscellaneous-games-and-activities/"]
   }
 ];

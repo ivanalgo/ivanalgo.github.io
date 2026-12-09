@@ -98,6 +98,23 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"tourism-accommodation",title:"Tourism & Accommodation",titleZh:"旅游与住宿",level:"B2",category:"Travel",icon:"🧳",accent:"#26635f",accent2:"#a36329",
+    description:"Plan a holiday, compare accommodation, solve problems during your stay and talk about responsible tourism.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/travel/travelling/",
+      "https://dictionary.cambridge.org/topics/travel/hotels-and-hostels/"
+    ]
+  },
+  {
+    id:"city-life-public-spaces",title:"City Life & Public Spaces",titleZh:"城市生活与公共空间",level:"B2",category:"Travel",icon:"🏙️",accent:"#435c75",accent2:"#9b593f",
+    description:"Describe neighbourhoods, parks and public services, and discuss how residents shape urban development.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/earth-and-outer-space/areas-in-towns-and-cities/",
+      "https://dictionary.cambridge.org/us/topics/earth-and-outer-space/environments-and-localities/",
+      "https://dictionary.cambridge.org/topics/earth-and-outer-space/towns-cities-and-villages-general/"
+    ]
+  },
+  {
     id:"transport-commuting",title:"Transport & Commuting",titleZh:"交通与通勤",level:"B2",category:"Travel",icon:"🚆",accent:"#2c5972",accent2:"#a46a23",
     description:"Use public transport, manage travel disruption, describe road and cycling journeys, and plan a daily commute.",
     taxonomyReferences:[

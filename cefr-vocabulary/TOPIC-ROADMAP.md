@@ -80,7 +80,7 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Batch 1: Personality & Character, Emotions & Reactions, Family & Relationships, Home & Housing, Food & Cooking, Money & Personal Finance.
 - Later batches should contain 6–8 topics and preserve the same 50-sense, five-scene, bilingual learning specification.
 
-## Latest continuation checkpoint — 2026-12-08
+## Latest continuation checkpoint — 2026-12-09
 
 - Life Stages & Change: completed and pushed in b0b1459 with 50 illustrated words, 5 overviews, 150 bilingual examples and 12 idiom examples. No icon placeholders in this topic.
 - Appearance & Fashion: completed with 50 illustrated words, 5 overviews, 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. Registered on the homepage; all 55 WebP images validated and visually inspected.
@@ -97,5 +97,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Study Skills & Exams: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.4 MiB.
 - Business & Entrepreneurship: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.7 MiB.
 - Economy & Employment: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.8 MiB.
-- Completion accounting: 25 of 48 planned topics exist. There are 23 topics to build.
-- Next new topic: Film & Television.
+- Film & Television: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.5 MiB.
+- Completion accounting: 26 of 48 planned topics exist. There are 22 topics to build.
+- Next new topic: Books & Literature.

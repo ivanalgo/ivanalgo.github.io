@@ -98,6 +98,11 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"film-tv",title:"Film & Television",titleZh:"影视",level:"B2",category:"Arts and media",icon:"🎬",accent:"#334c76",accent2:"#a96834",
+    description:"Follow a production from script and filming to editing, streaming and reviews.",
+    taxonomyReferences:["https://dictionary.cambridge.org/topics/entertainment/cinema-general-words/","https://dictionary.cambridge.org/topics/entertainment/production-direction-and-recording/"]
+  },
+  {
     id:"economy-employment",title:"Economy & Employment",titleZh:"经济与就业",level:"B2",category:"Business and working life",icon:"📈",accent:"#24685f",accent2:"#4774aa",
     description:"Talk about economic change, trade, finding a job, pay and changing careers.",
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/","https://dictionary.cambridge.org/topics/business/working-hours/"]

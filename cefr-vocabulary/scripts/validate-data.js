@@ -27,6 +27,7 @@ require("../data/study-skills-b2.js");
 require("../data/entrepreneurship-b2.js");
 require("../data/economy-employment-b2.js");
 require("../data/film-tv-b2.js");
+require("../data/books-literature-b2.js");
 require("../data/life-stages-b2-copy.js");
 require("../data/appearance-b2.js");
 require("../data/household-b2.js");

@@ -98,6 +98,11 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"books-literature",title:"Books & Literature",titleZh:"书籍与文学",level:"B2",category:"Arts and media",icon:"📖",accent:"#743e58",accent2:"#9a693e",
+    description:"Describe books, discuss stories and literary techniques, and talk about reading and publishing.",
+    taxonomyReferences:["https://dictionary.cambridge.org/topics/media-and-publishing/literature/"]
+  },
+  {
     id:"film-tv",title:"Film & Television",titleZh:"影视",level:"B2",category:"Arts and media",icon:"🎬",accent:"#334c76",accent2:"#a96834",
     description:"Follow a production from script and filming to editing, streaming and reviews.",
     taxonomyReferences:["https://dictionary.cambridge.org/topics/entertainment/cinema-general-words/","https://dictionary.cambridge.org/topics/entertainment/production-direction-and-recording/"]

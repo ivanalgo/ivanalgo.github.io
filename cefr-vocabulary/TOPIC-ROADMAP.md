@@ -98,5 +98,6 @@ This is the canonical topic list for the CEFR Visual Vocabulary Lab. The curricu
 - Business & Entrepreneurship: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.7 MiB.
 - Economy & Employment: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.8 MiB.
 - Film & Television: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples. The 55 WebP images total approximately 1.5 MiB.
-- Completion accounting: 26 of 48 planned topics exist. There are 22 topics to build.
-- Next new topic: Books & Literature.
+- Books & Literature: added 50 illustrated entries across five scenes, with 150 bilingual collocations, 150 bilingual examples and 12 idiom examples.
+- Completion accounting: 27 of 48 planned topics exist. There are 21 topics to build.
+- Next new topic: Art, Design & Creativity.

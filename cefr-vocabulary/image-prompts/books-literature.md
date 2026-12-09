@@ -1,0 +1,23 @@
+# Books & Literature image prompts
+
+Generated with built-in ImageGen. Each contact sheet supplies one overview and ten separate vocabulary card images.
+
+## shelf
+
+Photorealistic editorial contact sheet for a books and literature vocabulary website. Exactly 5 equal columns × 2 equal rows, ten separate photos, edge-to-edge with straight grid boundaries, no gutters. In reading order, top row then bottom row: 1) stack of fiction books with imagined landscapes on covers; 2) non-fiction book open to factual bird illustrations; 3) reader holding a long novel; 4) short story printed on a few loose pages; 5) biography with archival portraits; 6) older author writing personal memories beside family photographs; 7) anthology of poems by many writers on open contents page; 8) flexible paperback held in one hand; 9) cloth hardcover showing rigid cover; 10) several editions of same book side by side. Natural light, warm paper tones and muted burgundy, readable action at thumbnail size. Fictional books, no logos or watermark, no added labels.
+
+## story
+
+Photorealistic editorial contact sheet for a books and literature vocabulary website. Exactly 5 equal columns × 2 equal rows, ten separate photos, edge-to-edge with straight grid boundaries, no gutters. In reading order, top row then bottom row: 1) writer arranging plot events on timeline; 2) open book evoking a coastal village as setting; 3) reader sketching narrator at a desk; 4) main character walking toward a lighthouse; 5) rival figure blocking protagonist at a doorway; 6) two fictional characters arguing across table; 7) story cards from multiple chapters arranged into narrative; 8) flashback image of same house in childhood and adulthood; 9) uncertain protagonist opening sealed note, full of suspense; 10) final chapter with traveller arriving home. Natural light, warm paper tones and muted burgundy, readable action at thumbnail size. Fictional books, no logos or watermark, no added labels.
+
+## craft
+
+Photorealistic editorial contact sheet for a books and literature vocabulary website. Exactly 5 equal columns × 2 equal rows, ten separate photos, edge-to-edge with straight grid boundaries, no gutters. In reading order, top row then bottom row: 1) reader comparing annotated pages about a recurring theme; 2) small bird in open cage as symbol of freedom; 3) writer drawing idea of a sea of faces as metaphor; 4) poet comparing clouds to cotton on notebook with sketch; 5) close-up of prose paragraphs in novel; 6) poetry book open at short lines with white space; 7) four lines of poetry grouped into a stanza; 8) two characters speaking across a kitchen table; 9) poet reading a passage rich in visual imagery; 10) writer revising a letter to convey a warmer tone. Natural light, warm paper tones and muted burgundy, readable action at thumbnail size. Fictional books, no logos or watermark, no added labels.
+
+## reading
+
+Photorealistic editorial contact sheet for a books and literature vocabulary website. Exactly 5 equal columns × 2 equal rows, ten separate photos, edge-to-edge with straight grid boundaries, no gutters. In reading order, top row then bottom row: 1) librarian scanning book at desk for borrowing; 2) reader browsing different book spines; 3) reading aloud from an open book for an excerpt; 4) bookshop visitor reading the blurb on back cover; 5) reader placing fabric bookmark between pages; 6) student making notes in book margin; 7) finger following a line for close reading; 8) reader wearing headphones next to a book; 9) literature discussion group around table; 10) reader absorbed in a page-turner at night. Natural light, warm paper tones and muted burgundy, readable action at thumbnail size. Fictional books, no logos or watermark, no added labels.
+
+## publishing
+
+Photorealistic editorial contact sheet for a books and literature vocabulary website. Exactly 5 equal columns × 2 equal rows, ten separate photos, edge-to-edge with straight grid boundaries, no gutters. In reading order, top row then bottom row: 1) unbound manuscript pages on a writer's desk; 2) rough first draft with handwritten alterations; 3) writer revising sentences on a laptop; 4) editor marking a printed proof; 5) publisher assessing books at a publishing house; 6) printing press producing a new book; 7) translator comparing two language editions; 8) crowded store display of a bestselling book; 9) reviewer writing about an open book; 10) participant recommending a book to a friend. Natural light, warm paper tones and muted burgundy, readable action at thumbnail size. Fictional books, no logos or watermark, no added labels.

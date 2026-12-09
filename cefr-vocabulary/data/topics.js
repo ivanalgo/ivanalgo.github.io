@@ -98,6 +98,15 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"advertising-social-media",title:"Advertising & Social Media",titleZh:"广告与社交媒体",level:"B2",category:"Arts and media",icon:"📣",accent:"#136864",accent2:"#a25d28",
+    description:"Plan campaigns, discuss social media posts and metrics, and recognise sponsored or misleading content.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/business/advertising-marketing-and-merchandising/",
+      "https://dictionary.cambridge.org/dictionary/english/social-media",
+      "https://dictionary.cambridge.org/dictionary/english/social-media-marketing"
+    ]
+  },
+  {
     id:"news-journalism",title:"News & Journalism",titleZh:"新闻与新闻工作",level:"B2",category:"Arts and media",icon:"📰",accent:"#345779",accent2:"#a9543d",
     description:"Follow a news story from the first assignment to publication, and discuss fact-checking and editorial responsibility.",
     taxonomyReferences:[

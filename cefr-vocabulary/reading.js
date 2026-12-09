@@ -18,34 +18,50 @@ function readingPlainText(markup) {
     (_match, id, surface) => surface || byId(id)?.display || id);
 }
 
-function renderReadingLesson(lesson) {
-  const chapters = lesson.chapters.map(chapter => {
-    const paragraphs = [chapter.text, chapter.second];
-    const spoken = paragraphs.map(readingPlainText).join(" ");
-    return `<section class="reading-chapter">
+function renderReadingLesson(lesson, index) {
+  const chapter = lesson.chapters[index];
+  const paragraphs = [chapter.text, chapter.second];
+  const spoken = paragraphs.map(readingPlainText).join(" ");
+  const next = index + 1;
+  return `<article class="reading-panel">
+    <header>
+      <p class="eyebrow">Read ${next} / ${lesson.chapters.length} · 情境阅读</p>
+      <h2 tabindex="-1">${escapeHtml(lesson.title)}</h2>
+      <p lang="zh-CN">${escapeHtml(lesson.titleZh)} · 点击带下划线的词查看释义</p>
+    </header>
+    <section class="reading-chapter">
       <h3>${audioButton(spoken, "Play " + chapter.title)} <span>${escapeHtml(chapter.title)}</span></h3>
       ${paragraphs.map(text => `<p>${readingParagraph(text)}</p>`).join("")}
       <details class="reading-translation" lang="zh-CN">
         <summary>${escapeHtml(chapter.titleZh)} · 中文译文</summary>
         ${chapter.zh.map(text => `<p>${escapeHtml(text)}</p>`).join("")}
       </details>
-    </section>`;
-  }).join("");
-  return `<article class="reading-panel">
-    <header>
-      <p class="eyebrow">Reading · 情境阅读</p>
-      <h2 tabindex="-1">${escapeHtml(lesson.title)}</h2>
-      <p lang="zh-CN">${escapeHtml(lesson.titleZh)} · 点击带下划线的词查看释义</p>
-    </header>
-    ${chapters}
-    <button class="reading-action" type="button" data-deck="quiz">Start quiz · 开始测验</button>
+    </section>
+    <div class="quiz-actions">
+      ${index > 0 ? `<button class="reading-action reading-secondary" type="button" data-deck="read-${index}">Read ${index} · 上一段</button>` : ""}
+      ${next < lesson.chapters.length
+        ? `<button class="reading-action" type="button" data-deck="read-${next + 1}">Read ${next + 1} · 下一段</button>`
+        : '<button class="reading-action" type="button" data-deck="unit-test">Unit Test · 单元测试</button>'}
+    </div>
   </article>`;
+}
+
+function quizSource(question) {
+  if (question.word) {
+    const scene = byId(question.word)?.scenes[0];
+    const index = scenes.findIndex(item => item.id === scene);
+    if (index >= 0) return { id: "scene-" + scene, title: "Scene " + (index + 1) };
+  }
+  const index = idioms.findIndex(item => item.phrase === question.idiom);
+  if (index < 0) return null;
+  const group = index < Math.ceil(idioms.length / 2) ? 1 : 2;
+  return { id: "idioms-" + group, title: "Idiom " + group };
 }
 
 function renderReadingQuiz(lesson) {
   const savedAnswers = readingQuizAnswers.get(lesson);
   const questions = lesson.questions.map((question, index) => `<fieldset class="quiz-question">
-    <legend><span class="quiz-kind">${index + 1}. ${escapeHtml(question.kind)}</span> ${escapeHtml(question.prompt)}</legend>
+    <legend><span class="quiz-kind">${index + 1}. ${question.word ? "Vocabulary" : "Idiom"}</span> ${escapeHtml(question.prompt)}</legend>
     <details class="reading-translation quiz-prompt" lang="zh-CN">
       <summary>中文题意</summary>
       <p>${escapeHtml(question.zh)}</p>
@@ -57,10 +73,8 @@ function renderReadingQuiz(lesson) {
   </fieldset>`).join("");
   return `<section class="reading-panel">
     <header>
-      <p class="eyebrow">Quiz · 阅读测验</p>
-      <h2 tabindex="-1">${escapeHtml(lesson.title)}</h2>
-      <p lang="zh-CN">选出每题的最佳答案，再查看得分和双语解析。</p>
-      <button class="reading-action reading-secondary" type="button" data-deck="reading">Back to reading · 返回阅读</button>
+      <h2 tabindex="-1">${escapeHtml(activePack.topic.title)} Unit Test · 单元测试</h2>
+      <p lang="zh-CN">巩固 Scene 1–5 的单词和 Idiom 1–2 的习语。每题选一个答案，提交后查看得分和双语解析。</p>
     </header>
     <form class="reading-quiz" data-reading-quiz>
       ${questions}
@@ -90,10 +104,11 @@ document.addEventListener("submit", event => {
       label.classList.toggle("quiz-incorrect", !hit && i === selected);
     });
     const feedback = fieldset.querySelector(".quiz-feedback");
+    const source = quizSource(question);
     feedback.innerHTML = `<strong>${hit ? "Correct · 答对了" : "Correct answer · 正确答案"}: ${escapeHtml(question.options[question.answer])}</strong>
       <span>${escapeHtml(question.explanation)}</span>
       <span lang="zh-CN">${escapeHtml(question.explanationZh)}</span>
-      <button class="reading-review" type="button" data-reading-review="${question.chapter}">Review paragraph · 回看选段</button>`;
+      ${source ? `<button class="reading-review" type="button" data-deck="${escapeHtml(source.id)}">Review ${escapeHtml(source.title)} · 返回复习</button>` : ""}`;
     feedback.hidden = false;
   }
   const score = form.querySelector(".quiz-score");
@@ -126,17 +141,3 @@ function clearReadingFeedback(form) {
   }
   form.querySelector(".quiz-score").textContent = "";
 }
-
-document.addEventListener("click", event => {
-  const review = event.target.closest("[data-reading-review]");
-  if (!review) return;
-  state.deck = "reading";
-  history.replaceState(null, "", "#" + encodeURIComponent(state.topicId) + "/reading");
-  renderTopic();
-  const chapter = document.querySelectorAll(".reading-chapter")[Number(review.dataset.readingReview)];
-  if (chapter) {
-    chapter.tabIndex = -1;
-    chapter.focus({preventScroll: true});
-    chapter.scrollIntoView({block: "start"});
-  }
-});

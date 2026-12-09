@@ -55,86 +55,119 @@ window.CEFR_READING_LESSONS = {
         ]
       }
     ],
+    // Source IDs resolve to the topic's existing vocabulary senses or idiom cards.
     questions: [
       {
-        chapter: 0, kind: "Reading",
-        prompt: "What shows that the audience's reception was warmer than the band expected?",
-        zh: "哪件事说明观众的反响比乐队预想的更热烈？",
-        options: ["Mira rewrote the setlist before the show.", "The drummer found his stick.", "The applause continued and the band returned.", "Tickets went on sale at the terminal."], answer: 2,
-        explanation: "The crowd kept clapping, and the band returned for an encore. That reaction shows their reception during the show.",
-        explanationZh: "观众不断鼓掌，乐队因此返场。这里的 reception 指演出受到怎样的反响。"
+        word: "headline",
+        prompt: "The organisers booked a local choir to open the festival and a famous band to ___ it.",
+        zh: "主办方安排本地合唱团开场，并请一支著名乐队担任音乐节的主角。",
+        options: ["rehearse", "headline", "improvise", "compose"], answer: 1,
+        explanation: "To headline an event is to be its main performer.",
+        explanationZh: "headline 在这里是动词，意为担任一场活动的主角，而不是写新闻标题。"
       },
       {
-        chapter: 0, kind: "In context",
-        prompt: "When Mira keeps the room's attention despite the drummer's mistake, what is she showing?",
-        zh: "鼓手出了小意外，米拉依然能抓住观众的注意力。这体现了什么？",
-        options: ["stage presence", "a sell-out", "an encore", "accompaniment"], answer: 0,
-        explanation: "Stage presence is the ability to hold people's attention while performing. A sell-out concerns ticket sales.",
-        explanationZh: "stage presence 是表演时吸引观众的能力。sell-out 说的是门票售罄。"
+        word: "encore",
+        prompt: "The scheduled concert had ended, but the singer returned to perform one more song. What was the extra song?",
+        zh: "原定演出已经结束，但歌手回到舞台上又唱了一首歌。这首额外的歌叫什么？",
+        options: ["an accompaniment", "a sell-out", "a setlist", "an encore"], answer: 3,
+        explanation: "An encore is an extra performance after the planned programme ends.",
+        explanationZh: "encore 指原定节目结束后返场加演的节目。setlist 指整场演出的曲目单。"
       },
       {
-        chapter: 1, kind: "Reading",
-        prompt: "Why can the teenager connect with a song about a ferry she may never have taken?",
-        zh: "那位少女可能从没坐过那班渡轮，为什么依然能和歌曲产生共鸣？",
-        options: ["She recognises the sound of the dock.", "She remembers taking the ferry with Len.", "She wants to perform in the next show.", "The song speaks to her experience of a friend moving away."], answer: 3,
-        explanation: "Her connection comes from having experienced a similar feeling of loss.",
-        explanationZh: "她的共鸣来自相似的失落感。她最好的朋友搬走了。"
+        word: "evoke",
+        prompt: "The street musician's melody seemed to ___ memories of summers at my grandparents' house.",
+        zh: "街头乐手的旋律似乎唤起了我在祖父母家度过夏天的回忆。",
+        options: ["evoke", "master", "reflect", "rehearse"], answer: 0,
+        explanation: "When music evokes memories, it brings them to mind. Reflect can mean show or express something.",
+        explanationZh: "evoke memories 意为唤起回忆。reflect 则可以表示呈现或反映某种事物。"
       },
       {
-        chapter: 1, kind: "In context",
-        prompt: "The tune brought back a warm, slightly sad memory. Which word names that feeling?",
-        zh: "曲调唤回了一段温暖而略带伤感的回忆。哪个词描述这种感受？",
-        options: ["appeal", "nostalgia", "applause", "influence"], answer: 1,
-        explanation: "Nostalgia is the warm, slightly sad feeling you get when remembering the past. Evoke describes what brings the memory to mind.",
-        explanationZh: "nostalgia 是回想过去时温暖又略带伤感的怀旧之情。evoke 描述的是唤起回忆的动作。"
+        word: "soothing",
+        prompt: "The clinic played quiet piano music to make waiting patients feel calmer. Which adjective best describes the effect?",
+        zh: "诊所播放轻柔的钢琴曲，让候诊的人平静下来。哪个形容词最能描述这种效果？",
+        options: ["innovative", "haunting", "soothing", "repetitive"], answer: 2,
+        explanation: "Soothing music calms or comforts people. Haunting music stays in the memory.",
+        explanationZh: "soothing 的音乐能安抚情绪，让人平静。haunting 强调音乐令人久久难忘。"
       },
       {
-        chapter: 2, kind: "Reading",
-        prompt: "Why does Jo leave some of the ending unplanned?",
-        zh: "乔为什么没有事先定好结尾的每个细节？",
-        options: ["To make the guitar accompaniment louder.", "To learn a different bowing technique.", "To give herself space to improvise.", "To move the old song to the start of the show."], answer: 2,
-        explanation: "They leave two bars open so that Jo can create that part while playing.",
-        explanationZh: "他们留出两个小节，让乔在演奏当下即兴创作。"
+        word: "improvise",
+        prompt: "The pianist made up a new solo while playing, without having written it down. What did she do?",
+        zh: "钢琴手边弹边创作了一段没有事先写好的独奏。她做了什么？",
+        options: ["She rehearsed.", "She improvised.", "She headlined.", "She collaborated."], answer: 1,
+        explanation: "To improvise is to create or perform something on the spot.",
+        explanationZh: "improvise 指在现场即兴创作或表演。rehearse 则指为演出提前练习。"
       },
       {
-        chapter: 2, kind: "Expression",
-        prompt: "In the passage, what does “play it by ear” mean for the evening?",
-        zh: "文中说当晚要 “play it by ear”，这是说他们打算怎么做？",
-        options: ["Cancel the ending and ask the audience to leave.", "Decide how to end it as they go along.", "Play every bar exactly as written.", "Start rehearsing a new song after the show."], answer: 1,
-        explanation: "To play it by ear is to decide what to do as a situation develops. The musical setting makes it a small joke.",
-        explanationZh: "play it by ear 指见机行事，随着情况变化再决定。故事发生在音乐场景里，也带一点双关。"
+        word: "accompaniment",
+        prompt: "A guitarist played softly behind the main singer. What was the guitar part?",
+        zh: "吉他手轻轻弹奏，为主唱提供音乐支持。这段吉他部分叫什么？",
+        options: ["the audience", "the reception", "the genre", "the accompaniment"], answer: 3,
+        explanation: "Accompaniment is music that supports the main voice or instrument.",
+        explanationZh: "accompaniment 是伴奏，用于支持主唱或主奏乐器。"
       },
       {
-        chapter: 3, kind: "In context",
-        prompt: "The bass changes gently enough that some listeners miss it. What adjective fits?",
-        zh: "低音改变得很轻微，有些听众甚至没注意到。哪个形容词最合适？",
-        options: ["subtle", "repetitive", "commercial", "uplifting"], answer: 0,
-        explanation: "A subtle change is delicate or hard to notice. It can still contribute to the effect of the music.",
-        explanationZh: "subtle 指变化细微、不容易察觉，但它仍能影响整首曲子的效果。"
+        word: "coherent",
+        prompt: "The tracks differ in style, but a recurring motif makes the album feel like one well-organised whole. Which word fits?",
+        zh: "各首歌的风格不同，但反复出现的音乐动机把专辑连成了一个有条理的整体。哪个词最合适？",
+        options: ["coherent", "commercial", "repetitive", "subtle"], answer: 0,
+        explanation: "A coherent work holds together as a clear whole. Repetitive is usually a criticism of too much repetition.",
+        explanationZh: "coherent 强调整体连贯。repetitive 通常批评重复过多、令人乏味。"
       },
       {
-        chapter: 3, kind: "Reading",
-        prompt: "What is the reviewer's criticism of the final chorus?",
-        zh: "乐评人对最后的副歌有什么批评？",
-        options: ["It made the songs harder to connect.", "Its bass line was too difficult to recognise.", "The sound of the dock was too loud.", "The chorus was repeated once too often."], answer: 3,
-        explanation: "She calls it repetitive and says she would remove one repeat.",
-        explanationZh: "她觉得副歌听起来有些重复，并建议少唱一遍。"
+        word: "distinctive",
+        prompt: "You can recognise the singer from the first two notes because her voice is clearly different from anyone else's. Her voice is ___.",
+        zh: "她的声音明显与众不同，听到头两个音就能认出她。她的嗓音有何特点？",
+        options: ["accessible", "rhythmic", "distinctive", "commercial"], answer: 2,
+        explanation: "Distinctive features make someone or something easy to recognise.",
+        explanationZh: "distinctive 指特点鲜明、容易辨认。这里强调能立刻认出这位歌手。"
       },
       {
-        chapter: 4, kind: "In context",
-        prompt: "The band first made music outside popular commercial culture. Which word describes that scene?",
-        zh: "乐队最初在主流商业音乐之外做音乐。哪个词最能描述那个音乐圈？",
-        options: ["mainstream", "commercial", "underground", "accessible"], answer: 2,
-        explanation: "An underground scene operates outside popular commercial culture. The promoter's goal is to reach a mainstream audience.",
-        explanationZh: "underground 指主流商业文化之外的小众圈子。推广人的目标是触及 mainstream（主流）听众。"
+        word: "heritage",
+        prompt: "The archive preserves songs that families have passed down for generations. The songs form part of the community's musical ___.",
+        zh: "档案馆保存了家家户户代代相传的歌。这些歌构成了当地音乐的什么？",
+        options: ["appeal", "heritage", "reception", "genre"], answer: 1,
+        explanation: "Heritage includes traditions and culture handed down through generations.",
+        explanationZh: "heritage 指代代相传的文化和传统。genre 是按共同特点划分的音乐类型。"
       },
       {
-        chapter: 4, kind: "Reading",
-        prompt: "What does Len want the band to do with the town's musical heritage?",
-        zh: "伦希望乐队怎样对待小镇的音乐传承？",
-        options: ["Use it as part of a sound that reflects both past and present.", "Keep it unchanged and play only ferry songs.", "Remove older songs to attract a larger audience.", "Make every song fit a single genre."], answer: 0,
-        explanation: "Len values the old ferry songs and wants the town's newer influences to be heard as well.",
-        explanationZh: "伦珍视旧渡轮歌曲，也希望听见小镇新近出现的音乐影响。"
+        word: "mainstream",
+        prompt: "A style once heard only in tiny clubs is now played on major radio stations and enjoyed by a large public. It has become ___.",
+        zh: "一种过去只在小俱乐部听得到的风格，如今登上主流电台并受到大众喜爱。它变成了什么？",
+        options: ["haunting", "underground", "subtle", "mainstream"], answer: 3,
+        explanation: "Mainstream music is widely accepted or enjoyed. Underground music is known mainly within smaller scenes.",
+        explanationZh: "mainstream 指被大众接受的主流音乐。underground 多指在较小圈子里流传的音乐。"
+      },
+      {
+        idiom: "face the music",
+        prompt: "Alex forgot to send the invitations. Now he has to explain the mistake to the whole team. Which expression fits?",
+        zh: "亚历克斯忘了发邀请函，现在得向整个团队解释这个失误。哪个习语最合适？",
+        options: ["face the music", "strike the right note", "ring a bell", "play it by ear"], answer: 0,
+        explanation: "To face the music is to accept the unpleasant consequences of what you did.",
+        explanationZh: "face the music 指承担自己行为带来的不愉快后果。"
+      },
+      {
+        idiom: "change your tune",
+        prompt: "Nina said the idea was terrible at first. Once customers liked it, she suddenly supported it. What did she do?",
+        zh: "妮娜起初认为主意很糟，但顾客喜欢后，她突然开始支持。她怎么了？",
+        options: ["She struck the right note.", "She faced the music.", "She changed her tune.", "She played it by ear."], answer: 2,
+        explanation: "To change your tune is to change what you say or the attitude you show.",
+        explanationZh: "change your tune 指改变说法或态度。这里的变化是从反对变成支持。"
+      },
+      {
+        idiom: "play it by ear",
+        prompt: "We don't know when the rain will stop, so let's decide where to go once we see the weather. Which expression fits?",
+        zh: "不知道雨什么时候停，等看了天气再决定去哪儿。哪个习语最合适？",
+        options: ["face the music", "play it by ear", "ring a bell", "blow your own trumpet"], answer: 1,
+        explanation: "To play it by ear is to decide as events unfold instead of fixing a plan in advance.",
+        explanationZh: "play it by ear 指见机行事，根据情况发展再作决定。"
+      },
+      {
+        idiom: "ring a bell",
+        prompt: "Someone mentions the name of a café. You think you have heard it before but can't remember where. What could you say?",
+        zh: "有人提到一家咖啡馆，你觉得听过这个名字，却不记得是在哪儿听过的。你可以怎么说？",
+        options: ["That's music to my ears.", "I have to face the music.", "Let's play it by ear.", "That rings a bell."], answer: 3,
+        explanation: "That rings a bell means it sounds familiar, even if you cannot remember the details.",
+        explanationZh: "That rings a bell 表示听起来有印象，但不见得记得具体细节。"
       }
     ]
   }

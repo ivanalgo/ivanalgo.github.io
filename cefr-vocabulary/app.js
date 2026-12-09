@@ -26,16 +26,17 @@ function speakerButton(item){return audioButton(item.display,`Pronounce ${item.d
 function buildDecks(){
   const reading = window.CEFR_READING_LESSONS?.[activePack.topic.id];
   decks=[
-    ...(reading ? [
-      {id:"reading",kind:"reading",title:"Reading",subtitle:"情境阅读"},
-      {id:"quiz",kind:"quiz",title:"Quiz",subtitle:"阅读测验"}
-    ] : []),
     ...scenes.map((scene,index)=>({id:`scene-${scene.id}`,kind:"scene",title:`Scene ${index+1}`,subtitle:scene.title})),
     {id:"examples-1",kind:"examples",title:"Examples 1",subtitle:"Reusable sentences"},
     {id:"examples-2",kind:"examples",title:"Examples 2",subtitle:"More contexts"},
     {id:"idioms-1",kind:"idioms",title:"Idioms 1",subtitle:"Everyday expressions"},
     {id:"idioms-2",kind:"idioms",title:"Idioms 2",subtitle:"Everyday expressions"},
-    {id:"all",kind:"all",title:"All",subtitle:"Show every card"}
+    ...(reading ? [
+      ...reading.chapters.map((chapter, index) => ({
+        id: `read-${index + 1}`, kind: "reading", title: `Read ${index + 1}`, subtitle: chapter.title, index
+      })),
+      {id:"unit-test",kind:"quiz",title:"Unit Test",subtitle:"单元测试"}
+    ] : [])
   ];
   if(!decks.some(deck=>deck.id===state.deck))state.deck=decks.find(deck=>deck.kind==="scene").id;
 }
@@ -96,11 +97,12 @@ function renderTopicHeader(){
 
 function setRoute(route){
   const [topicId, requestedDeck] = route.split("/");
+  const deckId = {reading:"read-1",quiz:"unit-test"}[requestedDeck] || requestedDeck;
   const hasTopic=Boolean(topicId&&packs[topicId]);
   $("#home").hidden=hasTopic;$("#topic").hidden=!hasTopic;
   if(hasTopic){
     activateTopic(topicId);
-    if (requestedDeck && decks.some(deck => deck.id === requestedDeck)) state.deck = requestedDeck;
+    if (deckId && decks.some(deck => deck.id === deckId)) state.deck = deckId;
     renderTopicHeader();
     $("#topicSearch").value=state.query;
     renderTopic();
@@ -134,19 +136,14 @@ function renderScene(scene){
 }
 function renderExampleDeck(group){const all=sampleWords();const midpoint=Math.ceil(all.length/2);const items=group===1?all.slice(0,midpoint):all.slice(midpoint);return `<section class="deck-panel"><header><p class="eyebrow">Ready to borrow</p><h2>Model examples ${group} <span>可复用双语例句</span></h2><p>Listen, notice the collocation, then reuse the sentence pattern in your own discussion.</p></header><div class="example-deck-grid">${items.map(item=>`<article class="example-deck-card"><div class="example-word">${speakerButton(item)}<button type="button" data-word="${item.id}"><b>${escapeHtml(item.display)}</b><span>${escapeHtml(item.sense.definitionZh)}</span></button></div><div class="deck-sentences">${item.examples.map((sentence,index)=>sentenceLine(sentence,item.examplesZh[index],"Play example sentence")).join("")}</div></article>`).join("")}</div></section>`;}
 function renderIdiomDeck(group){const midpoint=Math.ceil(idioms.length/2);const items=group===1?idioms.slice(0,midpoint):idioms.slice(midpoint);return `<section class="deck-panel"><header><p class="eyebrow">Everyday English</p><h2>${escapeHtml(activePack.topic.title)} idioms ${group} <span>主题相关习语</span></h2><p>Each expression includes three contexts so you can hear how it works in natural sentences.</p></header><div class="idiom-deck-grid">${items.map(item=>`<article class="idiom-card"><h3>${escapeHtml(item.phrase)}</h3><p>${escapeHtml(item.meaning)}</p><p class="zh-note">${escapeHtml(item.meaningZh)}</p><div class="deck-sentences">${item.examples.map((sentence,index)=>sentenceLine(sentence,item.examplesZh[index],"Play idiom example sentence")).join("")}</div></article>`).join("")}</div></section>`;}
-function renderAll(){
-  const reading = window.CEFR_READING_LESSONS?.[activePack.topic.id];
-  return `<div class="all-notice">All cards are shown. Choose a single card above for a shorter study session.</div>${scenes.map(renderScene).join("")}${renderExampleDeck(1)}${renderExampleDeck(2)}${renderIdiomDeck(1)}${renderIdiomDeck(2)}${reading ? renderReadingLesson(reading) + renderReadingQuiz(reading) : ""}`;
-}
 function renderSelectedDeck(){
   const selected=decks.find(deck=>deck.id===state.deck)||decks[0];
   if(selected.kind==="scene")return renderScene(scenes.find(scene=>`scene-${scene.id}`===selected.id));
   if(selected.kind==="examples")return renderExampleDeck(selected.id.endsWith("1")?1:2);
   if(selected.kind==="idioms")return renderIdiomDeck(selected.id.endsWith("1")?1:2);
   const reading = window.CEFR_READING_LESSONS?.[activePack.topic.id];
-  if(selected.kind==="reading")return renderReadingLesson(reading);
-  if(selected.kind==="quiz")return renderReadingQuiz(reading);
-  return renderAll();
+  if(selected.kind==="reading")return renderReadingLesson(reading, selected.index);
+  return renderReadingQuiz(reading);
 }
 
 function renderTopic(){const shown=vocabulary.filter(item=>matches(item,state.query));$("#resultCount").textContent=`${shown.length} / ${vocabulary.length} vocabulary items`;const searching=Boolean(state.query);$("#searchResults").hidden=!searching;$("#deckNav").hidden=searching;$("#deckContent").hidden=searching;if(searching){$("#searchResults").innerHTML=shown.length?shown.map(wordCard).join(""):`<div class="empty">No vocabulary matched “${escapeHtml(state.query)}”.</div>`;return;}renderDeckNav();$("#deckContent").innerHTML=renderSelectedDeck();}
@@ -161,16 +158,20 @@ document.addEventListener("click",event=>{
   const topic=event.target.closest("[data-topic]");if(topic)location.hash=topic.dataset.topic;
   const deck=event.target.closest("[data-deck]");
   if(deck){
-    state.deck=deck.dataset.deck;
-    if (window.CEFR_READING_LESSONS?.[state.topicId]) {
-      const suffix = ["reading", "quiz"].includes(state.deck) ? "/" + state.deck : "";
-      history.replaceState(null, "", "#" + encodeURIComponent(state.topicId) + suffix);
-    }
-    renderTopic();
-    if (deck.closest(".reading-panel")) $("#deckContent h2")?.focus();
-    $("#deckNav").scrollIntoView({behavior:"smooth",block:"start"});
+    selectDeck(deck.dataset.deck);
+    if (deck.closest(".reading-panel")) $("#deckContent h2, #deckContent .scene h2")?.focus({preventScroll: true});
   }
 });
+
+function selectDeck(id) {
+  if (!decks.some(deck => deck.id === id)) return;
+  state.deck = id;
+  if (window.CEFR_READING_LESSONS?.[state.topicId]) {
+    history.replaceState(null, "", "#" + encodeURIComponent(state.topicId) + "/" + id);
+  }
+  renderTopic();
+  $("#deckNav").scrollIntoView({behavior:"smooth",block:"start"});
+}
 $("#search").addEventListener("input",event=>{state.homeQuery=event.target.value.trim();renderHome();});
 $("#topicSearch").addEventListener("input",event=>updateTopicSearch(event.target.value));
 $("#topicSearch").addEventListener("blur",event=>{if(!event.target.value.trim())updateTopicSearch("");});

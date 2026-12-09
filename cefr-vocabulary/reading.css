@@ -1,5 +1,7 @@
 @media (min-width: 1301px) {
-  .deck-nav.has-reading { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .deck-nav.has-reading { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+  .deck-nav.has-reading [data-deck^="read-"] { grid-row: 2; }
+  .deck-nav.has-reading [data-deck="unit-test"] { grid-row: 2; grid-column: 6 / span 2; }
 }
 .reading-panel {
   max-width: 760px;

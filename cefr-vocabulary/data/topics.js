@@ -98,6 +98,33 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"countries-cultures-traditions",title:"Countries, Cultures & Traditions",titleZh:"国家、文化与传统",level:"B2",category:"Travel",icon:"🌍",accent:"#3c6470",accent2:"#a86637",
+    description:"Discuss identities, everyday customs, public celebrations, cultural heritage and cross-cultural encounters.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/dictionary/english/nationality?topic=country-and-nation",
+      "https://dictionary.cambridge.org/us/topics/lifestyle/custom-tradition-and-conformity/",
+      "https://dictionary.cambridge.org/dictionary/english/culture"
+    ]
+  },
+  {
+    id:"migration-global-mobility",title:"Migration & Global Mobility",titleZh:"移民与跨国流动",level:"B2",category:"Travel",icon:"🧭",accent:"#355d72",accent2:"#947441",
+    description:"Talk about moving between countries, paperwork, overseas study and work, and building a life in a new place.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/dictionary/english/migration",
+      "https://dictionary.cambridge.org/dictionary/english/immigration",
+      "https://dictionary.cambridge.org/topics/home-and-living/changing-homes-and-moving/"
+    ]
+  },
+  {
+    id:"illness-treatment-healthcare",title:"Illness, Treatment & Healthcare",titleZh:"疾病、治疗与医疗服务",level:"B2",category:"Health and medicine",icon:"🏥",accent:"#326d6e",accent2:"#a56444",
+    description:"Describe symptoms, talk about appointments and treatment, and understand hospital and recovery vocabulary.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/medicine/symptoms-and-diagnosis-of-medical-problems/",
+      "https://dictionary.cambridge.org/topics/medicine/medical-examination/",
+      "https://dictionary.cambridge.org/topics/medicine/describing-medical-treatment-generally/"
+    ]
+  },
+  {
     id:"tourism-accommodation",title:"Tourism & Accommodation",titleZh:"旅游与住宿",level:"B2",category:"Travel",icon:"🧳",accent:"#26635f",accent2:"#a36329",
     description:"Plan a holiday, compare accommodation, solve problems during your stay and talk about responsible tourism.",
     taxonomyReferences:[

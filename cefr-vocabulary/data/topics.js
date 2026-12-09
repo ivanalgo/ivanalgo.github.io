@@ -98,6 +98,17 @@ window.CEFR_TOPICS = [
     taxonomyReferences:["https://dictionary.cambridge.org/us/topics/business/buying-and-selling/"]
   },
   {
+    id:"art-design-creativity",title:"Art, Design & Creativity",titleZh:"艺术、设计与创意",level:"B2",category:"Arts and media",icon:"🎨",accent:"#974d3a",accent2:"#276c66",
+    description:"Talk about how art is made, explain visual and design choices, and discuss exhibitions.",
+    taxonomyReferences:[
+      "https://dictionary.cambridge.org/topics/art/painting-and-drawing-materials/",
+      "https://dictionary.cambridge.org/topics/art/painting-drawing-and-printing/",
+      "https://dictionary.cambridge.org/topics/art/crafts/",
+      "https://dictionary.cambridge.org/us/topics/creating-and-preparing/inventing-designing-and-innovation/",
+      "https://dictionary.cambridge.org/topics/art/art-and-culture/"
+    ]
+  },
+  {
     id:"books-literature",title:"Books & Literature",titleZh:"书籍与文学",level:"B2",category:"Arts and media",icon:"📖",accent:"#743e58",accent2:"#9a693e",
     description:"Describe books, discuss stories and literary techniques, and talk about reading and publishing.",
     taxonomyReferences:["https://dictionary.cambridge.org/topics/media-and-publishing/literature/"]
